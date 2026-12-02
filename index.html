@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Bunty AI Chatbot</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #080817;
+      color: white;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* SPLASH SCREEN */
+
+    #splash {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(
+        circle,
+        #29206e,
+        #080817 70%
+      );
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+
+      z-index: 100;
+      transition: opacity 0.8s ease;
+    }
+
+    .logo {
+      width: 120px;
+      height: 120px;
+
+      background: linear-gradient(
+        135deg,
+        #6c5ce7,
+        #00c6ff
+      );
+
+      border-radius: 35px;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      font-size: 65px;
+      font-weight: bold;
+
+      box-shadow: 0 0 50px #6c5ce7;
+
+      animation: logoIntro 1.5s ease;
+    }
+
+    .brand {
+      font-size: 48px;
+      margin-top: 25px;
+
+      background: linear-gradient(
+        90deg,
+        #ffffff,
+        #a29bfe
+      );
+
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+
+      animation: fadeUp 1.5s ease;
+    }
+
+    .tagline {
+      color: #aaa9d6;
+      margin-top: 10px;
+      animation: fadeUp 2s ease;
+    }
+
+    .loader {
+      width: 35px;
+      height: 35px;
+
+      border: 4px solid #302b6c;
+      border-top: 4px solid #8b5cf6;
+
+      border-radius: 50%;
+      margin-top: 45px;
+
+      animation: spin 1s linear infinite;
+    }
+
+    /* CHATBOT */
+
+    #chatbot {
+      width: 100%;
+      max-width: 500px;
+      height: 100vh;
+
+      margin: auto;
+
+      display: flex;
+      flex-direction: column;
+
+      opacity: 0;
+      transform: translateY(20px);
+
+      transition: 0.8s ease;
+    }
+
+    .header {
+      padding: 20px;
+
+      background: linear-gradient(
+        135deg,
+        #4920bd,
+        #24146d
+      );
+
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .mini-logo {
+      width: 50px;
+      height: 50px;
+
+      border-radius: 18px;
+      background: #6c5ce7;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    .header h2 {
+      font-size: 24px;
+    }
+
+    .status {
+      color: #b8b5e8;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .message {
+      max-width: 85%;
+      padding: 14px 17px;
+
+      border-radius: 20px;
+      line-height: 1.5;
+
+      animation: fadeUp 0.3s ease;
+      overflow-wrap: anywhere;
+    }
+
+    .bot {
+      align-self: flex-start;
+      background: #242442;
+      border-bottom-left-radius: 5px;
+    }
+
+    .user {
+      align-self: flex-end;
+
+      background: linear-gradient(
+        135deg,
+        #6c5ce7,
+        #4834d4
+      );
+
+      border-bottom-right-radius: 5px;
+    }
+
+    .input-area {
+      display: flex;
+      gap: 10px;
+      padding: 15px;
+
+      background: #15152b;
+    }
+
+    #userInput {
+      flex: 1;
+      min-width: 0;
+
+      padding: 15px;
+      border-radius: 30px;
+
+      border: 1px solid #393967;
+      background: #242442;
+
+      color: white;
+      font-size: 16px;
+      outline: none;
+    }
+
+    #sendBtn {
+      width: 50px;
+      height: 50px;
+
+      border: none;
+      border-radius: 50%;
+
+      background: #6c5ce7;
+      color: white;
+
+      font-size: 22px;
+      cursor: pointer;
+
+      transition: 0.2s;
+    }
+
+    #sendBtn:hover {
+      background: #8b5cf6;
+      transform: scale(1.08);
+    }
+
+    /* ANIMATIONS */
+
+    @keyframes logoIntro {
+      0% {
+        opacity: 0;
+        transform: scale(0) rotate(-180deg);
+      }
+
+      70% {
+        transform: scale(1.15);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SPLASH SCREEN -->
+
+  <div id="splash">
+
+    <div class="logo">B</div>
+
+    <h1 class="brand">Bunty</h1>
+
+    <p class="tagline">
+      Your Smart Chatbot 💜
+    </p>
+
+    <div class="loader"></div>
+
+  </div>
+
+
+  <!-- CHATBOT SCREEN -->
+
+  <div id="chatbot">
+
+    <div class="header">
+
+      <div class="mini-logo">B</div>
+
+      <div>
+        <h2>Bunty</h2>
+        <p class="status">● Online</p>
+      </div>
+
+    </div>
+
+
+    <div class="messages" id="messages">
+
+      <div class="message bot">
+        Hello! 👋<br>
+        I'm Bunty.<br>
+        How can I help you today? 😊
+      </div>
+
+    </div>
+
+
+    <div class="input-area">
+
+      <input
+        type="text"
+        id="userInput"
+        placeholder="Message Bunty..."
+      >
+
+      <button id="sendBtn">➤</button>
+
+    </div>
+
+  </div>
+
+<script>
+    // SPLASH SCREEN ANIMATION
+    const splash = document.getElementById("splash");
+    const chatbot = document.getElementById("chatbot");
+
+    setTimeout(() => {
+      splash.style.opacity = "0";
+      setTimeout(() => {
+        splash.style.display = "none";
+        chatbot.style.opacity = "1";
+        chatbot.style.transform = "translateY(0)";
+      }, 800);
+    }, 3000);
+
+    // CHATBOT FRONTEND + AI CONNECTION
+    const input = document.getElementById("userInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const messages = document.getElementById("messages");
+
+    function addMessage(text, className) {
+      const message = document.createElement("div");
+      message.classList.add("message", className);
+      message.textContent = text;
+      messages.appendChild(message);
+      messages.scrollTop = messages.scrollHeight;
+      return message;
+    }
+
+    async function sendMessage() {
+      const text = input.value.trim();
+      if (text === "") return;
+
+      // User message chupinchadam
+      addMessage(text, "user");
+      input.value = "";
+
+      // Typing indicator chupinchadam
+      const typingIndicator = addMessage("Bunty is typing... ⏳", "bot");
+
+      try {
+        const response = await fetch("/chat", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ message: text }),
+        });
+
+        const data = await response.json();
+        
+        // Typing indicator teesi real reply pettadam
+        typingIndicator.textContent = data.reply;
+      } catch (error) {
+        typingIndicator.textContent = "Couldn't able to connect with server , please check once! ⚠️";
+      }
+
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    sendBtn.addEventListener("click", sendMessage);
+
+    input.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") {
+        sendMessage();
+      }
+    });
+  </script>
+  </body>
+</html>
